@@ -1,0 +1,147 @@
+
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char ten[30];
+    int masv;
+    float d1, d2, d3;
+} SV;
+
+
+void nhap(SV a[], int n) {
+	
+    for (int i = 0; i < n; i++) {
+    	
+        scanf("%s", a[i].ten);
+        scanf("%d", &a[i].masv);
+        scanf("%f", &a[i].d1);
+        scanf("%f", &a[i].d2);
+        scanf("%f", &a[i].d3);
+    }
+}
+
+void in(SV a[], int n) {
+    printf("\nMang vua nhap la:\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%s ", a[i].ten);
+        printf("%d ", a[i].masv);
+        printf("%.2f ", a[i].d1);
+        printf("%.2f ", a[i].d2);
+        printf("%.2f ", a[i].d3);
+        printf("Diem TB: %.2f\n",
+        (a[i].d1 + a[i].d2 + a[i].d3) / 3);
+    }
+}
+
+
+
+
+
+void xapxep(SV a[], int n) {
+    SV temp;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+
+            if (strcmp(a[i].ten, a[j].ten) > 0 ||
+               (strcmp(a[i].ten, a[j].ten) == 0 &&
+                a[i].masv > a[j].masv)) {
+
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+
+
+int main() {
+    int n;
+    SV a[100];
+
+    scanf("%d", &n);
+
+    nhap(a, n);
+    xapxep(a, n);
+    in(a, n);
+
+}
+
+
+
+
+
+
+
+
+#include <stdio.h>
+void nhap(int a[],int n){
+    for (int i = 0; i < n; i++) {
+        printf("a[%d] = ", i);
+        scanf("%d", &a[i]);
+    }}
+
+void in(int a[],int  n){
+    printf("Mang vua nhap la: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }}
+void chon(int a[], int n){
+	int lc;
+	do {
+		scanf("%d", &lc);
+		switch (lc){
+			case 1: nhap(a, n);
+			break;
+			case 2: in(a, n);
+			break;
+			default:printf("ko hop le");
+		}}while(lc!=0);
+	}
+void xapxep(int a[], int n){
+	int temp;
+	for(int i=0;i<n;i++){
+		for(int j =0;j<i;j++){
+			if(a[i]>a[j]){
+				temp = a[i];
+				a[i]= a[j];
+				a[j] = temp;
+			}
+		}
+	}
+	
+}
+int main() {
+    int n;
+    int a[100];
+	scanf("%d", &n);
+	nhap(a,n);
+	xapxep(a,n);
+	in(a,n);
+
+
+}
+
+void xapxepMA(SV a[], int n) {
+    SV temp;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (strcmp(a[i].ten, a[j].ten) == 0) {
+            		if(a[i].masv > a[j].masv){
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+
+
+
+
+
+
